@@ -4,8 +4,23 @@ import sys
 import random
 import time
 import Words
+from os import environ
+from sys import platform as _sys_platform
+
+# def platform():
+# 	if 'ANDROID_ARGUMENT' in environ:
+# 		return "android"
+# 	elif _sys_platform in ('linux','linux2','linux3'):
+# 		return "linux"
+# 	elif _sys_platform in ('win32','cygwin'):
+# 		return "win"
 
 pygame.init()
+
+# if platform()=="android":
+#     path="/data/data/org.test.pgame/files/app/"
+# elif platform()=="linux":
+#     path="./"
 
 def NewWord():
 	global word_x, word_y,text,choosen_word,press_word,word_caption
@@ -13,6 +28,7 @@ def NewWord():
 	word_y=0
 	press_word=''
 	choosen_word=random.choice(Words.list)
+	#choosen_word=random.choice(WORDS)
 	text=font.render(choosen_word,True,black)
 	
 #variables
@@ -31,7 +47,7 @@ black=(0,0,0)
 
 #words
 font=pygame.font.SysFont("ComicSansMs",45)
-wfont=pygame.font.SysFont("Cambria",45)
+wfont=pygame.font.SysFont("Cambria",40)
 text1=font.render("Hit SPACE To Try Again..",True,red)
 text2=wfont.render("Press 'y' to continue..",True,blue)
 text3=wfont.render("Continue limit exceeded..starting again",True,black)
@@ -65,7 +81,7 @@ pygame.mixer.music.play()
 NewWord()
 #To continuosly run the game loop
 while True:
-	print("Inside while loop")
+	print("Inside while loop",speed)
 	if (score>=50 and score<100):
 		print("Inside score>=50 and score<100")
 		if score<55:
@@ -87,35 +103,35 @@ while True:
 			pygame.display.update()
 			time.sleep(1)
 			score=155
-			speed=2.0
+			#speed=1.5
 		win.blit(bg3,(0,0))
-
 		font=pygame.font.SysFont("ComicSansMs",25)
 		win.blit(cloud,(word_x-40,word_y-40))
-	elif (score>=250 and score<350):
-		if score<255:
-			print("Speed after 250 :",speed)
-			pygame.display.update()
-			win.blit(award,(200,300))
-			pygame.display.update()
-			time.sleep(1)
-			score=255
-			speed=1.7
-		win.blit(bg4,(0,0))
-		win.blit(cloud,(word_x-35,word_y-30))
 
-	elif (score>=350):
-		if score<355:
-			print("Speed after 350 :",speed)
-			score=355
-			speed=2.2
-		win.blit(bg5,(0,0))
-		win.blit(cloud,(word_x-35,word_y-30))
+	# elif (score>=250 and score<350):
+	# 	if score<255:
+	# 		print("Speed after 250 :",speed)
+	# 		pygame.display.update()
+	# 		win.blit(award,(200,300))
+	# 		pygame.display.update()
+	# 		time.sleep(1)
+	# 		score=255
+	# 		#speed=1.5
+	# 	win.blit(bg4,(0,0))
+	# 	win.blit(cloud,(word_x-35,word_y-30))
+
+	# elif (score>=350):
+	# 	if score<355:
+	# 		print("Speed after 350 :",speed)
+	# 		score=355
+	# 		#speed=1.8
+	# 	win.blit(bg5,(0,0))
+	# 	win.blit(cloud,(word_x-35,word_y-30))
 
 	else:
-		print("Inside else")
+		print("Inside else",speed)
 		win.blit(bg1,(0,0))
-		win.blit(cloud,(word_x-25,word_y-20))
+		win.blit(cloud,(word_x-35,word_y-30))
 	win.blit(text,(word_x,word_y))
 	word_y+=speed
 	word_caption=wfont.render(choosen_word,True,red)
@@ -136,7 +152,7 @@ while True:
 					pygame.display.update()
 					time.sleep(0.02)
 					pygame.display.update()
-					speed+=0.05
+					speed+=0.02
 					print("Inside innermost loop",speed)
 					print(word_y)
 					NewWord()
